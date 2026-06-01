@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サッカーチーム活動記録（関係者限定）</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f0f2f5; text-align: center; }
+        .container { max-width: 600px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .secret-content { display: none; text-align: left; }
+        input[type="password"] { padding: 10px; width: 80%; margin-bottom: 10px; font-size: 16px; }
+        button { padding: 10px 20px; font-size: 16px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        h1 { color: #333; }
+        .post { border-bottom: 1px solid #eee; padding: 15px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="login-box">
+    <h2>関係者限定ページ</h2>
+    <p>チームのパスワードを入力してください</p>
+    <!-- パスワード入力欄 -->
+    <input type="password" id="pass-input" placeholder="パスワードを入力">
+    <br>
+    <button onclick="checkPassword()">ログイン</button>
+    <p id="error-msg" style="color: red;"></p>
+</div>
+
+<!-- パスワードが合っている時だけ表示される中身 -->
+<div class="container secret-content" id="main-content">
+    <h1>⚽ チーム活動ブログ</h1>
+    <hr>
+    
+    <div class="post">
+        <h3>2026年6月1日：練習試合の結果</h3>
+        <p>本日の練習試合は3対1で勝利しました！みんなよく走って頑張っていましたね。お疲れ様でした！</p>
+    </div>
+
+    <div class="post">
+        <h3>2026年5月24日：今週末の連絡</h3>
+        <p>今週の日曜日は、通常練習です。熱中症対策のため、水分を多めに持たせてください。</p>
+    </div>
+</div>
+
+<script>
+function checkPassword() {
+    const input = document.getElementById('pass-input').value;
+    // ↓ ここでパスワードを設定（今は仮で「soccer123」にしています）
+    if (input === 'soccer123') {
+        document.getElementById('login-box').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+    } else {
+        document.getElementById('error-msg').innerText = 'パスワードが違います。';
+    }
+}
+</script>
+
+</body>
+</html>
